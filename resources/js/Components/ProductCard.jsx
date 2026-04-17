@@ -1,14 +1,29 @@
-import { Link, router } from '@inertiajs/react';
+import { Link, router, usePage } from '@inertiajs/react';
 import { formatCurrency } from '../lib/format';
 import Badge from './Badge';
 import Button from './Button';
 import Card from './Card';
 
 export default function ProductCard({ product, actionLabel = 'Add', compact = false }) {
-    const addToCart = () => {
+    const { auth } = usePage().props;
+    
+    const handleAction = () => {
+        if (actionLabel === 'View') {
+            window.location.href = `/products/${product.slug}`;
+            return;
+        }
+        
+        // Add to Cart logic
+        if (!auth.user) {
+            window.location.href = '/login';
+            return;
+        }
         router.post('/cart', {
             product_id: product.id,
             quantity: 1,
+        }, {
+            preserveState: true,
+            preserveScroll: true,
         });
     };
 
@@ -19,7 +34,7 @@ export default function ProductCard({ product, actionLabel = 'Add', compact = fa
                     <img
                         src={product.image}
                         alt={product.name}
-                        className="mx-auto h-52 w-full rounded-[20px] object-cover"
+                        className="mx-auto h-52 w-full rounded-[20px] object-contain"
                     />
                 </div>
             </Link>
@@ -34,7 +49,7 @@ export default function ProductCard({ product, actionLabel = 'Add', compact = fa
                 <div className="flex items-center justify-between gap-3">
                     <Badge status={product.status}>{product.status}</Badge>
                     {product.stock > 0 ? (
-                        <Button className="px-4 py-2 text-xs" onClick={addToCart}>
+                        <Button className="px-4 py-2 text-xs" onClick={handleAction}>
                             {actionLabel}
                         </Button>
                     ) : (

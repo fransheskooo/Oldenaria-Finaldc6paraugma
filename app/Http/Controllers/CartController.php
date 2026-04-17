@@ -48,7 +48,7 @@ class CartController extends Controller
             $imagePath
         );
 
-        return redirect()->route('cart.index')->with('success', 'Item added to your cart.');
+        return back()->with('success', 'Item added to your cart.');
     }
 
     public function update(UpdateCartItemRequest $request, CartItem $cartItem, CartService $cartService)

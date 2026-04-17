@@ -1,4 +1,4 @@
-import { Head, Link, useForm } from '@inertiajs/react';
+import { Head, Link, useForm, usePage } from '@inertiajs/react';
 import { useState } from 'react';
 import Badge from '../../Components/Badge';
 import Button from '../../Components/Button';
@@ -8,6 +8,7 @@ import StoreLayout from '../../Layouts/StoreLayout';
 import { formatCurrency } from '../../lib/format';
 
 export default function ShopShow({ product, relatedProducts }) {
+    const { auth } = usePage().props;
     const [activeImage, setActiveImage] = useState(product.images[0]?.image || product.image);
     const [quantity, setQuantity] = useState(1);
     const form = useForm({
@@ -16,7 +17,14 @@ export default function ShopShow({ product, relatedProducts }) {
     });
 
     const submit = () => {
-        form.transform((data) => ({ ...data, quantity })).post('/cart');
+        if (!auth.user) {
+            window.location.href = '/login';
+            return;
+        }
+        form.transform((data) => ({ ...data, quantity })).post('/cart', {
+            preserveState: true,
+            preserveScroll: true,
+        });
     };
 
     return (
@@ -26,7 +34,7 @@ export default function ShopShow({ product, relatedProducts }) {
                 <div className="grid gap-6 xl:grid-cols-[1.1fr_1fr]">
                     <div className="case-card p-4">
                         <div className="rounded-[28px] bg-slate-50 p-4">
-                            <img src={activeImage} alt={product.name} className="h-[440px] w-full rounded-[24px] object-cover" />
+                            <img src={activeImage} alt={product.name} className="h-[440px] w-full rounded-[24px] object-contain" />
                         </div>
                         <div className="mt-4 grid grid-cols-4 gap-3">
                             {product.images.map((image) => (
@@ -35,7 +43,7 @@ export default function ShopShow({ product, relatedProducts }) {
                                     className={`overflow-hidden rounded-[20px] border p-1 ${activeImage === image.image ? 'border-blue-600' : 'border-slate-200'}`}
                                     onClick={() => setActiveImage(image.image)}
                                 >
-                                    <img src={image.image} alt={image.alt} className="h-20 w-full rounded-[16px] object-cover" />
+                                    <img src={image.image} alt={image.alt} className="h-20 w-full rounded-[16px] object-contain" />
                                 </button>
                             ))}
                         </div>

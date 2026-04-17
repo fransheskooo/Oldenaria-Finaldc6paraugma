@@ -34,7 +34,7 @@ export default function CartIndex({ cart }) {
                                 {cart.items.map((item) => (
                                     <div key={item.id} className="flex flex-col gap-4 border-b border-slate-100 pb-6 last:border-b-0 last:pb-0 md:flex-row md:items-start md:justify-between">
                                         <div className="flex gap-4">
-                                            <img src={item.image} alt={item.name} className="h-24 w-24 rounded-[22px] object-cover" />
+                                            <img src={item.image} alt={item.name} className="h-24 w-24 rounded-[22px] object-contain" />
                                             <div>
                                                 <h3 className="text-2xl font-semibold text-slate-900">{item.name}</h3>
                                                 <p className="mt-1 text-sm text-slate-400">{item.compatibility} • {item.brand}</p>

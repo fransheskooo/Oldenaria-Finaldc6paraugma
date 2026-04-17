@@ -42,7 +42,7 @@ export default function Home({ heroProduct, featuredProducts, categories }) {
                     {heroProduct ? (
                         <div className="case-card overflow-hidden p-4">
                             <div className="rounded-[28px] bg-slate-100 p-4">
-                                <img src={heroProduct.image} alt={heroProduct.name} className="h-[320px] w-full rounded-[24px] object-cover" />
+                                <img src={heroProduct.image} alt={heroProduct.name} className="h-[320px] w-full rounded-[24px] object-contain" />
                             </div>
                             <div className="flex items-center justify-between px-2 pt-5">
                                 <div>

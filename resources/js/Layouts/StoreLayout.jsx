@@ -49,9 +49,11 @@ export default function StoreLayout({ children }) {
                         <Link href="/shop" className="case-button-secondary px-4 py-2 text-xs">
                             Search
                         </Link>
-                        <Link href="/cart" className="case-button-secondary px-4 py-2 text-xs">
-                            Cart ({cartCount})
-                        </Link>
+                        {auth.user ? (
+                            <Link href="/cart" className="case-button-secondary px-4 py-2 text-xs">
+                                Cart ({cartCount})
+                            </Link>
+                        ) : null}
                         <Link href="/shop" className="case-button-primary px-4 py-2 text-xs">
                             Shop Now
                         </Link>
@@ -70,9 +72,11 @@ export default function StoreLayout({ children }) {
                                     {item.label}
                                 </Link>
                             ))}
-                            <Link href="/cart" className="rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
-                                Cart ({cartCount})
-                            </Link>
+                            {auth.user ? (
+                                <Link href="/cart" className="rounded-2xl px-4 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50">
+                                    Cart ({cartCount})
+                                </Link>
+                            ) : null}
                             {auth.user ? (
                                 <button
                                     className="case-button-primary"
