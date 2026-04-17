@@ -1,0 +1,20 @@
+<svg width="800" height="900" viewBox="0 0 800 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="900" rx="48" fill="#EEF5FF"/>
+<rect x="191" y="106" width="392" height="666" rx="92" fill="url(#paint0_linear)" stroke="#CEDBEE" stroke-width="10"/>
+<rect x="232" y="150" width="102" height="102" rx="32" fill="#657189"/>
+<circle cx="267" cy="183" r="18" fill="#A3AEC5"/>
+<circle cx="299" cy="191" r="16" fill="#D8E4FA"/>
+<circle cx="310" cy="215" r="10" fill="#F5D464"/>
+<ellipse cx="386" cy="502" rx="154" ry="202" fill="url(#paint1_radial)"/>
+<defs>
+<linearGradient id="paint0_linear" x1="387" y1="106" x2="387" y2="772" gradientUnits="userSpaceOnUse">
+<stop stop-color="#CBD5E1"/>
+<stop offset="0.62" stop-color="#4C85F8"/>
+<stop offset="1" stop-color="#8794A9"/>
+</linearGradient>
+<radialGradient id="paint1_radial" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(386 502) rotate(90) scale(202 154)">
+<stop stop-color="#6CC8FF"/>
+<stop offset="1" stop-color="#6CC8FF" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

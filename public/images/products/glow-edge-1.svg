@@ -1,0 +1,19 @@
+<svg width="800" height="900" viewBox="0 0 800 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="800" height="900" rx="48" fill="#EEF5FF"/>
+<rect x="191" y="108" width="391" height="664" rx="92" fill="url(#paint0_linear)" stroke="#B6C5E3" stroke-width="10"/>
+<rect x="233" y="152" width="102" height="102" rx="32" fill="#2E3648"/>
+<circle cx="268" cy="185" r="18" fill="#6E778D"/>
+<circle cx="300" cy="193" r="16" fill="#4E5871"/>
+<circle cx="311" cy="217" r="10" fill="#F4CF5D"/>
+<circle cx="507" cy="250" r="11" fill="#AEE2FF"/>
+<circle cx="454" cy="364" r="8" fill="#D6F4FF"/>
+<circle cx="532" cy="520" r="10" fill="#D6F4FF"/>
+<path d="M360 130L520 740" stroke="rgba(255,255,255,0.32)" stroke-width="10"/>
+<defs>
+<linearGradient id="paint0_linear" x1="386.5" y1="108" x2="386.5" y2="772" gradientUnits="userSpaceOnUse">
+<stop stop-color="#2770FF"/>
+<stop offset="0.55" stop-color="#4A33F3"/>
+<stop offset="1" stop-color="#8A4AF3"/>
+</linearGradient>
+</defs>
+</svg>
